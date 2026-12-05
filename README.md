@@ -1,8 +1,4 @@
-# noise-caption-comprehension-math-model
-
-A Python-based exploratory mathematical model studying how **background noise** and **caption text reduction** may jointly affect comprehension for individuals with cochlear implants and hearing loss.
-
-## Model
+# noise-caption-comprehension-math-## Model
 
 The model combines a logistic function for auditory speech recognition with a quadratic function for caption text reduction.
 
@@ -18,38 +14,14 @@ The model combines a logistic function for auditory speech recognition with a qu
 
 `C(N,P) = A(N) + (100 - A(N)) × R(N,P)`
 
-`R(N,P) = 0.461607 × [1 - (0.118472 + β₂N)(P - 9.714286)² / 100]`
+`R(N,P) = 0.461607143 × [1 - (0.118471954 + β₂N)(P - 9.714286)² / 100]`
 
-The interaction coefficient **β₂** is not empirically estimated. It is evaluated using three hypothetical sensitivity scenarios:
+The interaction coefficient **β₂** is evaluated under three hypothetical sensitivity scenarios:
 
 - Baseline: β₂ = 0
 - Saturation: β₂ = -0.005923598
 - Amplification: β₂ = +0.005923598
 
-The model uses reconstructed speech-recognition scores from Friesen et al. (2001) and graph-estimated caption-comprehension scores from Burnham et al. (2008).
+Here, N is the constructed noise index (0–20), and P is the percentage of caption text removed (0–16%).
 
-## Analysis
-
-The Python code includes:
-
-- Data reconstruction and parameter estimation
-- Logistic fitting and quadratic interpolation
-- Combined-model calculations
-- Sensitivity analysis and numerical checks
-- Generation of Figures 1–5 and Tables 1–2
-
-## Tools
-
-Python, NumPy, Pandas, SciPy, Matplotlib, and Google Colab.
-
-## How to Run
-
-Run the Python script in Google Colab or another Python environment with the required libraries installed.
-
-The code generates figures, tables, and numerical results in the `reproduced_outputs` folder.
-
-## Purpose and Limitations
-
-This project uses mathematical modeling to explore how noise and caption text reduction could interact under different assumptions.
-
-Because the two source studies used different participant groups and outcome measures, the combined model has not been experimentally validated. Its outputs represent **hypothetical index values**, not measured comprehension percentages or verified predictions.
+The combined model produces a **hypothetical index (0–100)** rather than experimentally validated comprehension percentages.ed comprehension percentages or verified predictions.
